@@ -1,0 +1,17 @@
+pipeline {
+    agent any
+    stages {
+        stage("Clean Up") {
+            steps {
+                deleteDir()
+            }
+        }
+        stage("Trigger downstream pipeline") {
+            steps {
+                build job: 'Github Pipeline',   // ✅ correct job name (no /job/)
+                      quietPeriod: 600,         // wait 60 seconds before starting
+                      wait: false              // don't wait for downstream build
+            }
+        }
+    }
+}
